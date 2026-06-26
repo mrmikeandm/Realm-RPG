@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RPG Realms</title>
+  <link rel="icon" type="image/jpeg" href="./ad611f2b-829c-4a94-9093-d7c08a24ba67.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f4efe5;
+      --surface: #fbf8f2;
+      --surface-2: #f0eadf;
+      --text: #2d2a24;
+      --muted: #5d5a52;
+      --border: rgba(45, 42, 36, 0.14);
+      --gold: #b89a5c;
+      --shadow: 0 10px 30px rgba(40, 30, 18, 0.10);
+      --content: 1120px;
+      --font-display: 'Cinzel', Georgia, serif;
+      --font-body: 'Inter', Arial, sans-serif;
+    }
+
+    [data-theme="dark"] {
+      --bg: #171615;
+      --surface: #1f1d1b;
+      --surface-2: #282522;
+      --text: #ece7dc;
+      --muted: #b3aa9c;
+      --border: rgba(236, 231, 220, 0.12);
+      --gold: #d3b06f;
+      --shadow: 0 18px 45px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      line-height: 1.6;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .site-shell {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at top, rgba(184,154,92,0.08), transparent 32%),
+        var(--bg);
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(10px);
+      background: rgba(244, 239, 229, 0.82);
+      border-bottom: 1px solid var(--border);
+    }
+
+    [data-theme="dark"] .topbar {
+      background: rgba(23, 22, 21, 0.82);
+    }
+
+    .topbar-inner {
+      max-width: var(--content);
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand img {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      object-fit: cover;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    .brand-name {
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .theme-area {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      position: relative;
+    }
+
+    .theme-tip {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 10px 14px;
+      font-size: 0.9rem;
+      line-height: 1.1;
+      box-shadow: var(--shadow);
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 0.4s ease, transform 0.4s ease;
+      white-space: nowrap;
+    }
+
+    .theme-tip.hide {
+      opacity: 0;
+      transform: translateY(-8px);
+      pointer-events: none;
+    }
+
+    .theme-toggle {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow);
+      flex-shrink: 0;
+    }
+
+    .container {
+      max-width: var(--content);
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .hero img {
+      width: 100%;
+      aspect-ratio: 16 / 6;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 16px;
+      margin: 34px 0 18px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: clamp(1.5rem, 1.1rem + 1vw, 2rem);
+      font-family: var(--font-display);
+      letter-spacing: 0.01em;
+    }
+
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+    }
+
+    .card:hover,
+    .card:focus-visible {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 36px rgba(22, 19, 14, 0.15);
+      border-color: rgba(184, 154, 92, 0.4);
+    }
+
+    .card-image-wrap {
+      aspect-ratio: 1 / 1;
+      overflow: hidden;
+      background: var(--surface-2);
+    }
+
+    .card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .card-body {
+      padding: 18px 18px 20px;
+    }
+
+    .card-title {
+      margin: 0 0 6px;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .card-copy {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .footer {
+      max-width: var(--content);
+      margin: 0 auto;
+      padding: 0 20px 36px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .footer a {
+      color: var(--gold);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 900px) {
+      .card-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .section-head {
+        align-items: start;
+        flex-direction: column;
+      }
+
+      .hero img {
+        aspect-ratio: 16 / 8;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .topbar-inner {
+        flex-wrap: wrap;
+      }
+
+      .theme-area {
+        width: 100%;
+        justify-content: flex-end;
+      }
+
+      .theme-tip {
+        font-size: 0.8rem;
+        padding: 8px 12px;
+        max-width: 190px;
+        white-space: normal;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="site-shell">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <img src="./logo.jpg" alt="RPG Realms logo" width="38" height="38" />
+          <div class="brand-name">RPG Realms</div>
+        </div>
+
+        <div class="theme-area">
+          <div class="theme-tip" id="themeTip">Change your vibe — change your theme.</div>
+          <button class="theme-toggle" data-theme-toggle aria-label="Switch theme">☾</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="hero" aria-label="RPG Realms banner">
+        <img src="./banner.jpg" alt="RPG Realms banner" width="1366" height="768" />
+      </section>
+
+      <section aria-labelledby="trending-heading">
+        <div class="section-head">
+          <div>
+            <h2 id="trending-heading">Trending</h2>
+            <p>Pick a realm and open a sample page.</p>
+          </div>
+        </div>
+
+        <div class="card-grid">
+          <a class="card" href="./deepwoken.html">
+            <div class="card-image-wrap">
+              <img src="./deepwoken.jpg" alt="Deepwoken cover image" width="400" height="400" loading="lazy" />
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">Deepwoken</h3>
+              <p class="card-copy">A Roblox action roguelike style RPG.</p>
+            </div>
+          </a>
+
+          <a class="card" href="./baldurs-gate-3.html">
+            <div class="card-image-wrap">
+              <img src="./baldurs-gate-3.jpg" alt="Baldur's Gate 3 cover image" width="445" height="445" loading="lazy" />
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">Baldur's Gate 3</h3>
+              <p class="card-copy">A turn based RPG.</p>
+            </div>
+          </a>
+
+          <a class="card" href="./stardew-valley.html">
+            <div class="card-image-wrap">
+              <img src="./stardew.jpg" alt="Stardew Valley cover image" width="597" height="336" loading="lazy" />
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">Stardew Valley</h3>
+              <p class="card-copy">A unique relaxed farming game.</p>
+            </div>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      This site is in beta. If you have any questions, email
+      <a href="mailto:tehanroberts@gmail.com">tehanroberts@gmail.com</a>.
+    </footer>
+  </div>
+
+  <script>
+    (function(){
+      const btn = document.querySelector('[data-theme-toggle]');
+      const root = document.documentElement;
+      const tip = document.getElementById('themeTip');
+
+      let theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      root.setAttribute('data-theme', theme);
+      btn.textContent = theme === 'dark' ? '☀' : '☾';
+
+      btn.addEventListener('click', function(){
+        theme = theme === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', theme);
+        btn.textContent = theme === 'dark' ? '☀' : '☾';
+      });
+
+      setTimeout(function(){
+        if (tip) {
+          tip.classList.add('hide');
+        }
+      }, 5000);
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deepwoken | RPG Realms</title>
+  <link rel="icon" type="image/jpeg" href="./ad611f2b-829c-4a94-9093-d7c08a24ba67.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#f4efe5; --surface:#fbf8f2; --text:#2d2a24; --muted:#5d5a52; --border:rgba(45,42,36,0.14); --gold:#b89a5c; --shadow:0 10px 30px rgba(40,30,18,0.10); --font-display:'Cinzel', Georgia, serif; --font-body:'Inter', Arial, sans-serif; }
+    [data-theme="dark"] { --bg:#171615; --surface:#1f1d1b; --text:#ece7dc; --muted:#b3aa9c; --border:rgba(236,231,220,0.12); --gold:#d3b06f; --shadow:0 18px 45px rgba(0,0,0,0.35); }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--text); font-family:var(--font-body); line-height:1.6; }
+    .top { display:flex; justify-content:space-between; align-items:center; gap:16px; padding:18px 20px; border-bottom:1px solid var(--border); background:var(--surface); }
+    .brand { font-weight:700; }
+    .toggle { border:1px solid var(--border); background:var(--surface); color:var(--text); border-radius:999px; width:44px; height:44px; cursor:pointer; }
+    .wrap { max-width:860px; margin:0 auto; padding:28px 20px 64px; }
+    .panel { margin-top:28px; background:var(--surface); border:1px solid var(--border); border-radius:20px; box-shadow:var(--shadow); padding:28px; }
+    h1 { margin:0 0 10px; font-size:clamp(2rem,1.6rem + 1.4vw,3rem); font-family:var(--font-display); }
+    p { margin:0 0 14px; color:var(--muted); }
+    .sample { font-size:1.15rem; color:var(--text); font-weight:700; }
+    .back { display:inline-block; margin-top:10px; color:var(--gold); font-weight:600; text-decoration:none; }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="brand">RPG Realms</div>
+    <button class="toggle" data-theme-toggle aria-label="Switch theme">☾</button>
+  </header>
+
+  <main class="wrap">
+    <section class="panel">
+      <h1>Deepwoken</h1>
+      <p class="sample">(sample)</p>
+      <p>This is your starter placeholder page for Deepwoken. You can replace this with guides, builds, leveling tips, or farming routes later.</p>
+      <a class="back" href="./index.html">← Back to homepage</a>
+    </section>
+  </main>
+
+  <script>
+    (function(){
+      const btn = document.querySelector('[data-theme-toggle]');
+      const root = document.documentElement;
+      let theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      root.setAttribute('data-theme', theme);
+      btn.textContent = theme === 'dark' ? '☀' : '☾';
+
+      btn.addEventListener('click', function(){
+        theme = theme === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', theme);
+        btn.textContent = theme === 'dark' ? '☀' : '☾';
+      });
+    })();
+  </script>
+</body>
+</html>
